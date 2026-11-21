@@ -1,0 +1,6 @@
+{
+  "name": "Станция исследования слонов — Слоновник",
+  "description": "Интерактивный прототип локации Слоновник на Phaser 3.90: учебная проводка слонихи Одри с положительным подкреплением, чтением позы и бытовой рутиной.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
