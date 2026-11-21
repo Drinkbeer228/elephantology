@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F5F2EB;
+  --color-sheet: #FAF8F3;
+  --color-parchment: #EDE8DC;
+  --color-ink: #1E293B;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748B;
+  --color-sage: #5E7A65;
+  --color-sage-deep: #3E5A46;
+  --color-sage-soft: #E5ECE6;
+  --color-ochre: #B27528;
+  --color-ochre-soft: #F5ECD9;
+  --color-terracotta: #B64F3E;
+  --color-terracotta-soft: #F7E5E1;
+  --color-hairline: #D8D1C3;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    margin: 0;
+    padding: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle paper drafting grid for the field paddock */
+.field-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(94, 122, 101, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 122, 101, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Gentle breathing & anatomical micro-animations */
+@keyframes elephant-breathe {
+  0%, 100% {
+    transform: scaleY(1) translateY(0px);
+  }
+  50% {
+    transform: scaleY(1.014) translateY(-1.5px);
+  }
+}
+
+@keyframes ear-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(2.6deg);
+  }
+  70% {
+    transform: rotate(-1.2deg);
+  }
+}
+
+@keyframes ear-alert {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes tail-swish {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes trunk-gentle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes trunk-happy {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-11deg);
+  }
+  70% {
+    transform: rotate(-7deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes treat-arc {
+  0% {
+    transform: translate(85px, 68px) scale(0.7) rotate(-15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translate(0px, -16px) scale(1.05) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-12px, 4px) scale(0.5) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes scan-ring {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+
+@keyframes mote-drift {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(8px, -10px);
+    opacity: 0.55;
+  }
+}
+
+.anim-breathe {
+  transform-origin: 430px 260px;
+  animation: elephant-breathe 5.4s ease-in-out infinite;
+}
+
+.anim-ear {
+  transform-origin: 540px 185px;
+  animation: ear-sway 6.2s ease-in-out infinite;
+}
+
+.anim-ear-alert {
+  transform-origin: 540px 185px;
+  animation: ear-alert 1.8s ease-in-out infinite;
+}
+
+.anim-tail {
+  transform-origin: 205px 232px;
+  animation: tail-swish 4.8s ease-in-out infinite;
+}
+
+.anim-trunk {
+  transform-origin: 658px 236px;
+  animation: trunk-gentle 5.8s ease-in-out infinite;
+}
+
+.anim-trunk-happy {
+  transform-origin: 658px 236px;
+  animation: trunk-happy 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-treat-arc {
+  animation: treat-arc 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-scan-ring {
+  animation: scan-ring 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-float-up {
+  animation: float-up-fade 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-mote {
+  animation: mote-drift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-breathe,
+  .anim-ear,
+  .anim-ear-alert,
+  .anim-tail,
+  .anim-trunk,
+  .anim-mote {
+    animation: none !important;
+  }
+}
